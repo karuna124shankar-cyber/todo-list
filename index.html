@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My To-Do List</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px #0003;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: white;
+    background: #667eea;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    background: #f2f3f8;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+li span {
+    flex: 1;
+    cursor: pointer;
+}
+
+li.done span {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete {
+    background: #e74c3c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>My To-Do List 📝</h1>
+
+    <div class="input-area">
+        <input type="text" id="taskInput"
+        placeholder="Enter your task...">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+const input = document.getElementById("taskInput");
+const list = document.getElementById("taskList");
+
+function addTask() {
+    const task = input.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    const del = document.createElement("button");
+
+    span.textContent = task;
+    del.textContent = "Delete";
+    del.className = "delete";
+
+    span.onclick = () => li.classList.toggle("done");
+    del.onclick = () => li.remove();
+
+    li.appendChild(span);
+    li.appendChild(del);
+    list.appendChild(li);
+
+    input.value = "";
+    input.focus();
+}
+
+input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") addTask();
+});
+</script>
+
+</body>
+</html>
